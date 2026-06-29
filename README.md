@@ -1,5 +1,7 @@
 > Tested to work with Cloudflare R2. Most probably should work with any S3 compatible storage. Not tested though for AWS S3. Contributions welcome for this (I don't have an active AWS account).
 
+> Make sure to copy `.env.example` to `.env` and update with correct values.
+
 ### Step 1: Run
 ```bash
 docker compose up --build
