@@ -29,6 +29,7 @@ services:
 
     volumes:
       - ./superset_data:/app/superset_home
+      - ./local_data:/data/local_data:ro
 
     command: ["/app/docker-entrypoint.sh"]
 

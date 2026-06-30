@@ -111,3 +111,29 @@ CREATE VIEW flexible_events AS
     union_by_name = true
   );
 ```
+
+---
+
+### Reading Local Files
+
+Mount a host folder into the Superset container:
+
+```yaml
+volumes:
+  - ./superset_data:/app/superset_home
+  - ./local_data:/data/local_data:ro
+```
+
+Use the container path in DuckDB:
+
+```sql
+SELECT count(*) FROM read_parquet('/data/local_data/file.parquet');
+SELECT * FROM read_csv('/data/local_data/**/*.csv');
+```
+
+If another service uploads files as `root`, make sure directories are readable/searchable and files are readable:
+
+```bash
+find ./local_data -type d -exec chmod 755 {} \;
+find ./local_data -type f -exec chmod 644 {} \;
+```
