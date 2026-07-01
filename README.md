@@ -1,8 +1,30 @@
-> Tested to work with Cloudflare R2. Most probably should work with any S3 compatible storage. Not tested though for AWS S3. Contributions welcome for this (I don't have an active AWS account).
+## Apache Superset + DuckDB + Any S3 compatible storage + Local files - Super fast and scalable data analytics
 
-> Make sure to copy `.env.example` to `.env` and update with correct values.
+- Tested to work with Cloudflare R2. Most probably should work with any S3 compatible storage. Not tested though for AWS S3. Contributions welcome for this (I don't have an active AWS account).
+- Local files are supported too; see [Reading Local Files](#reading-local-files).
+- Make sure to copy `.env.example` to `.env` and update with correct values.
+
+### Instance Setup
+
+On Linux/Mac deployments, create the bind-mounted folders before starting Docker.
+The Superset container runs as a non-root user and needs write access to
+`./superset_data` for its metadata SQLite database:
+
+```bash
+mkdir -p superset_data local_data
+sudo chown -R 1000:1000 superset_data
+chmod 755 superset_data
+```
+
+The official Superset image normally runs as UID `1000`. If you need to verify
+the user in your built image, run:
+
+```bash
+docker compose run --rm --entrypoint id superset
+```
 
 ### Step 1: Run
+
 ```bash
 docker compose up --build
 ```
@@ -16,7 +38,7 @@ Select **DuckDB** and switch to "Connect this database with a SQLAlchemy URI str
 Set the URI to a **persistent file path** (so views/settings persist):
 
 ```
-duckdb:///superset_home/superset_duckdb.db
+duckdb:////app/superset_home/superset_duckdb.db
 ```
 
 ### Step 3: Install and load httpfs (one-time)

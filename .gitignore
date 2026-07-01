@@ -1,3 +1,4 @@
 .env
-superset_data
 **/.DS_Store
+superset_data
+local_data
